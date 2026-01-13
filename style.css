@@ -1,0 +1,110 @@
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Arial;
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#f5f5f5;
+}
+
+.wrap{
+  width:min(92vw, 420px);
+  text-align:center;
+}
+
+#status{
+  font-size:18px;
+  margin:10px 0 14px;
+}
+
+.board{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:10px;
+}
+
+.cell{
+  aspect-ratio: 1 / 1;
+  font-size:42px;
+  border:none;
+  border-radius:14px;
+  background:white;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.cell:disabled{
+  opacity:0.95;
+}
+
+/* 胜利线高亮 */
+.win{
+  background: gold !important;
+}
+
+/* X 红色，O 蓝色（棋盘上） */
+.cell.x{ color:#e53935; }
+.cell.o{ color:#1e88e5; }
+
+.reset{
+  margin-top:14px;
+  width:100%;
+  padding:12px 0;
+  font-size:16px;
+  border:none;
+  border-radius:12px;
+  background:#222;
+  color:white;
+}
+
+.music{
+  margin-top:10px;
+  background:#444;
+}
+
+/* ===== 游戏结束对话框 ===== */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.hidden{
+  display:none;
+}
+
+.dialog{
+  background:white;
+  width:min(80vw, 300px);
+  border-radius:16px;
+  padding:24px 20px 20px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.dialog-text{
+  font-size:20px;
+  margin-bottom:18px;
+}
+
+/* 新增：对话框文字颜色（X红 / O蓝 / 平局默认） */
+.dialog-text.win-x{
+  color:#e53935;
+}
+.dialog-text.win-o{
+  color:#1e88e5;
+}
+
+.dialog-btn{
+  width:100%;
+  padding:10px 0;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  background:#222;
+  color:white;
+}
